@@ -494,9 +494,9 @@
       const soldLevels = pos.levels.filter(l => l.sold);
       const levelCount = pos.levels.length;
 
-      // Find last sold level for rebuy hint
+      // Show rebuy only when all levels are sold (no active levels)
       const lastSold = [...pos.levels].reverse().find(l => l.sold);
-      const showRebuy = lastSold && activeLevels.length < levelCount;
+      const showRebuy = lastSold !== undefined && activeLevels.length === 0;
 
       const levelsHtml = pos.levels.map((lv, li) => {
         const lot = calcLot(lv.price);
